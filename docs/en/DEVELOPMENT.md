@@ -35,7 +35,7 @@ has been replaced by the official release; the fork version has no `dev` suffix.
 
 Use `main` for reviewed, tested code, with short `feature/`, `fix/` and `update/`
 branches. A permanent develop branch is not needed. The source repository is
-public. The current prerelease is [1.9.1-bluray.5](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.5).
+public. The current prerelease is [1.9.1-bluray.6](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.6).
 
 ## Branches and release flow
 
@@ -285,6 +285,12 @@ BD-J startup with Java 21, the first menu playlist and direct feature playback w
 The 47-file archive passed manifest and offline-link checks. First-run setup passed in clean Russian and English profiles. The container repaint regression passed against the packaged JAR.
 
 Both original ISO images were opened as read-only BDMV folders. On *Anyone but You* with madVR and Java 21, the panel cleared after three chapter choices from the top menu and one from the pop-up. On *The Outpost* (HDMV), the feature started, the pop-up opened and navigation returned to the top menu. All 16 interior timeline marks matched the chapter positions on each disc. Reopening the same playlist path after switching discs updated the title in the player and in history. These checks used short playback samples.
+
+## Sixth prerelease
+
+[GitHub Actions build 46141933694](https://github.com/ttonych/mpc-be_bluray/actions/runs/46141933694) built commit `8c39171a03c373f9554cd72ff2dc56b2764373c5`. The public ZIP and checksum matched the two draft assets tested before publication. ZIP SHA-256 is `0bb5474e06ad1dbbf5f524c353ecbd9a74727b767b4b09c59b956015639a3029`.
+
+All 49 archive entries, their manifests, offline links and clean RU/EN first-run profiles were checked. The packaged core JAR passed the UHD, HD, unknown-format and HAVi tests. With madVR and Java 21, *One Night Only* UHD completed three feature starts and three returns to an interactive top menu. Chapter 2 of 21 opened at 00:04:52. On *Baby Boom* (HDMV), the film, pop-up menu and top-menu return worked with madVR.
 
 ## Updating MPC-BE
 

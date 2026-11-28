@@ -3,17 +3,16 @@
 [Русский](ROADMAP.ru.md) · [Overview](README.md) · [Changelog](docs/en/CHANGELOG.md)
 
 The project adapts Blu-ray menus in MPC-BE for use with the **madVR video renderer**.
-The Windows x64 portable [prerelease 1.9.1-bluray.5 is available](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.5)
+The Windows x64 portable [prerelease 1.9.1-bluray.6 is available](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.6)
 for testing alongside an existing MPC-BE. Priorities may change with feedback;
 items below are not promised release dates or compatibility guarantees.
 
-## Changes awaiting the next release
+## 1.9.1-bluray.6 release checks
 
-- [x] Port `bdj-uhd-size-v1` with checksum validation and UHD/HD/unknown-format
-  regression coverage against the built JAR.
-- [x] Validate the patched JAR on *One Night Only* UHD with MPC-BE and madVR.
-  All three menu → feature → menu cycles passed in a local test copy on 2026-11-28.
-  [Test details](bluray/patches/README.en.md#bd-j-uhd-video-size)
+- [x] Ship the fifth maintained libbluray patch, `bdj-uhd-size-v1`. The packaged JAR passed its video-size regression.
+- [x] Test the release ZIP on *One Night Only* UHD BD-J and *Baby Boom* HDMV with madVR, then publish the tested archive.
+
+The [developer guide](docs/en/DEVELOPMENT.md#sixth-prerelease) records the build, checksum and scope of playback checks.
 
 ## Current baseline
 

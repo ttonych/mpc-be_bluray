@@ -23,8 +23,12 @@ unknown formats against the built JAR, plus clean/repeated patch application and
 refusal to overwrite unexpected source edits.
 
 The regression reproduces the UHD failure with the released MPC-BE `.5` JAR.
-The patched JAR passes. Playback on an affected UHD disc in MPC-BE still needs
-validation before a release; MPC-HC playback results are not MPC-BE test results.
+The patched JAR passes. On 2026-11-28 a private copy of the `.5` release was
+tested with the locally built core JAR, a fresh portable profile, Java 21 and
+madVR. On *One Night Only* UHD, all three runs opened the feature (`00800`)
+and returned to the top menu (`00020`, mark 2). Each time, pressing Right moved
+the highlight from Play to Chapters. The second run also reached chapter 2 of 21
+at 00:04:52. The player reported D3D11 Native and HEVC 10-bit for both playlists.
 
 ## HAVi container repaint
 

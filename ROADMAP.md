@@ -11,8 +11,9 @@ items below are not promised release dates or compatibility guarantees.
 
 - [x] Port `bdj-uhd-size-v1` with checksum validation and UHD/HD/unknown-format
   regression coverage against the built JAR.
-- [ ] Validate playback on an affected UHD BD-J disc in MPC-BE with madVR before
-  including the fix in the next release. The published `.5` does not contain it.
+- [x] Validate the patched JAR on *One Night Only* UHD with MPC-BE and madVR.
+  All three menu → feature → menu cycles passed in a local test copy on 2026-11-28.
+  [Test details](bluray/patches/README.en.md#bd-j-uhd-video-size)
 
 ## Current baseline
 

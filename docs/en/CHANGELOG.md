@@ -5,7 +5,7 @@
 This file covers this fork. The original MPC-BE history remains in
 [Changelog.txt](../Changelog.txt).
 
-## Unreleased
+## 1.9.1-bluray.6
 
 - Fixed the UHD video size reported to BD-J applications, preventing a null-size
   error when a disc menu sets the video region before UHD playback.

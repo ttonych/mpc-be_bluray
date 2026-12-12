@@ -110,6 +110,8 @@ public:
 
 	STDMETHODIMP NonDelegatingQueryInterface(REFIID riid, void **ppv) override;
 
+	STDMETHODIMP JoinFilterGraph(IFilterGraph* pGraph, LPCWSTR pName) override;
+
 	// === IMediaFilter
 	STDMETHODIMP Run(REFERENCE_TIME rtStart) override;
 	STDMETHODIMP Stop() override;
@@ -288,6 +290,7 @@ private:
 	DWORD               RenderThread();
 	DWORD               m_nThreadId;
 	BOOL                m_bThreadPaused;
+	void                CloseAudioClient();
 	HRESULT             StopRendererThread();
 	HRESULT             StartRendererThread();
 	HRESULT             PauseRendererThread();

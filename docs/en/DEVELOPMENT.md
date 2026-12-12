@@ -24,7 +24,7 @@ The current base is upstream **1.9.1**, commit
 `d2c7b28a22ffe5ddd72632c9076d594ac6d2178f`. The first fork version is
 `1.9.1-bluray.1`; another release on that base becomes `1.9.1-bluray.2`, and a
 release on a new base starts at, for example, `1.9.2-bluray.1`.
-The current source uses `1.9.1-bluray.6` in the title, About dialog and EXE
+The current source uses `1.9.1-bluray.7` in the title, About dialog and EXE
 product version. The published first-release ZIP retains its original version.
 `include/BlurayVersion.h` and `bluray/versions.json` must agree; the build and
 packager check this. Numeric upstream file versions are retained for resource-DLL
@@ -128,6 +128,13 @@ Check an HDMV and a BD-J disc: introduction/stills, menu selection, film start,
 track selection, top/pop-up menus, chapter keys, window scaling and disc changes.
 Include a fresh portable profile and both interface languages when changing UI
 or import code. Component tests alone cannot verify visible video, audio or HDR.
+
+To check audio, select MPC Audio Renderer in WASAPI exclusive mode. On a disc
+with menu audio and a separate intro, start the feature from the menu, let the
+intro finish, then return to the menu from the feature. At each step, check
+for sound before selecting any track manually and confirm MPC Audio Renderer
+is in the filter list. The `audio_selected` event only confirms stream selection
+in the splitter.
 
 For a public candidate, review and commit the source, rebuild, then package:
 

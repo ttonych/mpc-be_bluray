@@ -5,6 +5,11 @@
 This file covers this fork. The original MPC-BE history remains in
 [Changelog.txt](../Changelog.txt).
 
+## 1.9.1-bluray.7
+
+- Fixed missing audio when switching from a Blu-ray menu to an intro or feature
+  and when returning to the menu with MPC Audio Renderer in WASAPI exclusive mode.
+
 ## 1.9.1-bluray.6
 
 - Fixed the UHD video size reported to BD-J applications, preventing a null-size

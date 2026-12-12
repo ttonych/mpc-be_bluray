@@ -370,19 +370,12 @@ CMpcAudioRenderer::~CMpcAudioRenderer()
 {
 	DLog(L"CMpcAudioRenderer::~CMpcAudioRenderer()");
 
-	m_pMMDeviceEnumerator->UnregisterEndpointNotificationCallback(this);
-
-	EndReleaseTimer();
-
-	m_pSyncClock->UnSlave();
-	SAFE_DELETE(m_pSyncClock);
-
-	StopRendererThread();
-	if (m_bIsAudioClientStarted && m_pAudioClient) {
-		m_pAudioClient->Stop();
+	if (m_pMMDeviceEnumerator) {
+		m_pMMDeviceEnumerator->UnregisterEndpointNotificationCallback(this);
 	}
 
-	WasapiFlush();
+	CloseAudioClient();
+	SAFE_DELETE(m_pSyncClock);
 
 	SAFE_CLOSE_HANDLE(m_hStopRenderThreadEvent);
 	SAFE_CLOSE_HANDLE(m_hDataEvent);
@@ -393,9 +386,6 @@ CMpcAudioRenderer::~CMpcAudioRenderer()
 
 	SAFE_CLOSE_HANDLE(m_hRendererNeedMoreData);
 
-	SAFE_RELEASE(m_pRenderClient);
-	SAFE_RELEASE(m_pAudioClock);
-	SAFE_RELEASE(m_pAudioClient);
 	SAFE_RELEASE(m_pMMDevice);
 
 	SAFE_DELETE_ARRAY(m_pWaveFormatExInput);
@@ -404,6 +394,39 @@ CMpcAudioRenderer::~CMpcAudioRenderer()
 	if (m_hAvrtLib) {
 		FreeLibrary(m_hAvrtLib);
 	}
+}
+
+void CMpcAudioRenderer::CloseAudioClient()
+{
+	EndReleaseTimer();
+	StopRendererThread();
+	m_bThreadPaused = FALSE;
+
+	if (m_pSyncClock) {
+		m_pSyncClock->UnSlave();
+	}
+	if (m_bIsAudioClientStarted && m_pAudioClient) {
+		m_pAudioClient->Stop();
+	}
+	m_bIsAudioClientStarted = false;
+
+	WasapiFlush();
+	SAFE_RELEASE(m_pRenderClient);
+	SAFE_RELEASE(m_pAudioClock);
+	SAFE_RELEASE(m_pAudioClient);
+}
+
+STDMETHODIMP CMpcAudioRenderer::JoinFilterGraph(IFilterGraph* pGraph, LPCWSTR pName)
+{
+	CAutoLock cInterfaceLock(&m_InterfaceLock);
+
+	// References to the renderer can outlive the graph. The next Blu-ray
+	// playlist needs the exclusive endpoint as soon as this filter detaches.
+	if (!pGraph && m_pGraph && m_State == State_Stopped && m_hRenderThread && IsExclusiveMode()) {
+		CloseAudioClient();
+	}
+
+	return CBaseRenderer::JoinFilterGraph(pGraph, pName);
 }
 
 HRESULT CMpcAudioRenderer::CheckInputType(const CMediaType *pmt)

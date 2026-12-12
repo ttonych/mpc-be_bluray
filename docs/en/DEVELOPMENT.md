@@ -129,6 +129,13 @@ track selection, top/pop-up menus, chapter keys, window scaling and disc changes
 Include a fresh portable profile and both interface languages when changing UI
 or import code. Component tests alone cannot verify visible video, audio or HDR.
 
+To check audio, select MPC Audio Renderer in WASAPI exclusive mode. On a disc
+with menu audio and a separate intro, start the feature from the menu, let the
+intro finish, then return to the menu from the feature. At each step, check
+for sound before selecting any track manually and confirm MPC Audio Renderer
+is in the filter list. The `audio_selected` event only confirms stream selection
+in the splitter.
+
 For a public candidate, review and commit the source, rebuild, then package:
 
 ```powershell

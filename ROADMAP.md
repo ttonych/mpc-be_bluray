@@ -3,9 +3,16 @@
 [Русский](ROADMAP.ru.md) · [Overview](README.md) · [Changelog](docs/en/CHANGELOG.md)
 
 The project adapts Blu-ray menus in MPC-BE for use with the **madVR video renderer**.
-The Windows x64 portable [prerelease 1.9.1-bluray.6 is available](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.6)
+The Windows x64 portable [prerelease 1.9.1-bluray.7 is available](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.7)
 for testing alongside an existing MPC-BE. Priorities may change with feedback;
 items below are not promised release dates or compatibility guarantees.
+
+## 1.9.1-bluray.7 release checks
+
+- [x] Release the exclusive WASAPI device when the stopped MPC Audio Renderer leaves the playback graph.
+- [x] Check the extended-edition introduction on *Gladiator* UHD without reselecting audio. Verify *Baby Boom* HDMV playback and publish the tested ZIP.
+
+The [developer guide](docs/en/DEVELOPMENT.md#seventh-prerelease) records the build, checksum and audio checks.
 
 ## 1.9.1-bluray.6 release checks
 

@@ -35,7 +35,7 @@ has been replaced by the official release; the fork version has no `dev` suffix.
 
 Use `main` for reviewed, tested code, with short `feature/`, `fix/` and `update/`
 branches. A permanent develop branch is not needed. The source repository is
-public. The current prerelease is [1.9.1-bluray.6](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.6).
+public. The current prerelease is [1.9.1-bluray.7](https://github.com/ttonych/mpc-be_bluray/releases/tag/1.9.1-bluray.7).
 
 ## Branches and release flow
 
@@ -298,6 +298,16 @@ Both original ISO images were opened as read-only BDMV folders. On *Anyone but Y
 [GitHub Actions build 46141933694](https://github.com/ttonych/mpc-be_bluray/actions/runs/46141933694) built commit `8c39171a03c373f9554cd72ff2dc56b2764373c5`. The public ZIP and checksum matched the two draft assets tested before publication. ZIP SHA-256 is `0bb5474e06ad1dbbf5f524c353ecbd9a74727b767b4b09c59b956015639a3029`.
 
 All 49 archive entries, their manifests, offline links and clean RU/EN first-run profiles were checked. The packaged core JAR passed the UHD, HD, unknown-format and HAVi tests. With madVR and Java 21, *One Night Only* UHD completed three feature starts and three returns to an interactive top menu. Chapter 2 of 21 opened at 00:04:52. On *Baby Boom* (HDMV), the film, pop-up menu and top-menu return worked with madVR.
+
+## Seventh prerelease
+
+[GitHub Actions run 48947231174](https://github.com/ttonych/mpc-be_bluray/actions/runs/48947231174) built commit `779bfb2364018defd7ba81c61321c09c31ac4094`. Both public downloads matched the draft assets tested before publication. The ZIP SHA-256 is `ad9fc42b90808ab09f00c832d5b844fa9e1202d1b186c53dcf6b168a20ea4675`.
+
+On *Gladiator* UHD (BD-J), choosing the extended edition in `.6` switched the player to DirectSound during Ridley Scott’s introduction. The audio session became inactive. With `.7`, madVR and Java 21, MPC Audio Renderer stayed connected and the exclusive WASAPI session was active in the top menu, in the 29.49-second introduction, in the feature and on return to the menu. The feature started automatically without using `AUD`.
+
+The test device did not expose exclusive-mode signal levels to the Windows session meter. A separate shared-mode run measured a nonzero signal in all 137 samples taken near the start, middle and end of the introduction.
+
+On *Baby Boom* (HDMV), a read-only ISO view with preloaded menu files passed the feature, pop-up menu and top-menu return checks with madVR. All 49 ZIP entries, offline links and clean Russian and English first-run profiles passed verification. The packaged core JAR passed the video size, container repaint and HAVi toggle tests.
 
 ## Updating MPC-BE
 
